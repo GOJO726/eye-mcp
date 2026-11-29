@@ -1,0 +1,1010 @@
+diff --git a/Cargo.lock b/Cargo.lock
+index 6178105..71309f8 100644
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -140,7 +140,7 @@ version = "1.1.5"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "40c48f72fd53cd289104fc64099abca73db4166ad86ea0b4341abe65af83dadc"
+ dependencies = [
+- "windows-sys 0.60.2",
++ "windows-sys 0.61.2",
+ ]
+ 
+ [[package]]
+@@ -151,7 +151,7 @@ checksum = "291e6a250ff86cd4a820112fb8898808a366d8f9f58ce16d1f538353ad55747d"
+ dependencies = [
+  "anstyle",
+  "once_cell_polyfill",
+- "windows-sys 0.60.2",
++ "windows-sys 0.61.2",
+ ]
+ 
+ [[package]]
+@@ -936,7 +936,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "39cab71617ae0d63f51a36d69f866391735b51691dbda63cf6f96d042b63efeb"
+ dependencies = [
+  "libc",
+- "windows-sys 0.52.0",
++ "windows-sys 0.61.2",
+ ]
+ 
+ [[package]]
+@@ -1932,6 +1932,29 @@ dependencies = [
+  "pxfm",
+ ]
+ 
++[[package]]
++name = "mp4"
++version = "0.14.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "c9ef834d5ed55e494a2ae350220314dc4aacd1c43a9498b00e320e0ea352a5c3"
++dependencies = [
++ "byteorder",
++ "bytes",
++ "num-rational",
++ "serde",
++ "serde_json",
++ "thiserror 1.0.69",
++]
++
++[[package]]
++name = "nasm-rs"
++version = "0.3.2"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "706bf8a5e8c8ddb99128c3291d31bd21f4bcde17f0f4c20ec678d85c74faa149"
++dependencies = [
++ "log",
++]
++
+ [[package]]
+ name = "new_debug_unreachable"
+ version = "1.0.6"
+@@ -1954,7 +1977,7 @@ version = "0.50.3"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "7957b9740744892f114936ab4a57b3f487491bbeafaf8083688b16841a4240e5"
+ dependencies = [
+- "windows-sys 0.59.0",
++ "windows-sys 0.61.2",
+ ]
+ 
+ [[package]]
+@@ -1982,6 +2005,18 @@ dependencies = [
+  "num-traits",
+ ]
+ 
++[[package]]
++name = "num-rational"
++version = "0.4.2"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "f83d14da390562dca69fc84082e73e548e1ad308d24accdedd2720017cb37824"
++dependencies = [
++ "num-bigint",
++ "num-integer",
++ "num-traits",
++ "serde",
++]
++
+ [[package]]
+ name = "num-traits"
+ version = "0.2.19"
+@@ -2106,9 +2141,12 @@ dependencies = [
+  "hkdf",
+  "hmac",
+  "html5ever",
++ "image",
++ "mp4",
+  "obscura-dom",
+  "obscura-net",
+  "obscura-render",
++ "openh264",
+  "pbkdf2",
+  "psl",
+  "reqwest",
+@@ -2207,6 +2245,27 @@ version = "0.3.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "c08d65885ee38876c4f86fa503fb49d7b507c2b62552df7c70b2fce627e06381"
+ 
++[[package]]
++name = "openh264"
++version = "0.8.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "fef0655e143954965073374f5390411131590d0bc793208aabf7c6785430fa00"
++dependencies = [
++ "openh264-sys2",
++ "wide",
++]
++
++[[package]]
++name = "openh264-sys2"
++version = "0.8.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "ad97e73d98000c46623ec4719e4fd2d7f79076a75350af8ae3878abf682c071d"
++dependencies = [
++ "cc",
++ "nasm-rs",
++ "walkdir",
++]
++
+ [[package]]
+ name = "openssl-macros"
+ version = "0.1.1"
+@@ -2857,7 +2916,7 @@ dependencies = [
+  "errno",
+  "libc",
+  "linux-raw-sys 0.12.1",
+- "windows-sys 0.52.0",
++ "windows-sys 0.61.2",
+ ]
+ 
+ [[package]]
+@@ -2926,6 +2985,24 @@ version = "1.0.23"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "9774ba4a74de5f7b1c1451ed6cd5285a32eddb5cccb8cc655a4e50009e06477f"
+ 
++[[package]]
++name = "safe_arch"
++version = "0.7.4"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "96b02de82ddbe1b636e6170c21be622223aea188ef2e139be0a5b219ec215323"
++dependencies = [
++ "bytemuck",
++]
++
++[[package]]
++name = "same-file"
++version = "1.0.6"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "93fc1dc3aaa9bfed95e02e6eadabb4baf7e3078b0bd1b4d7b6b0b68378900502"
++dependencies = [
++ "winapi-util",
++]
++
+ [[package]]
+ name = "scopeguard"
+ version = "1.2.0"
+@@ -3160,7 +3237,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "52d1cfed4120b4d927bf7c0f86d2087a4a7d6027c906d9f9d525a80573b9be51"
+ dependencies = [
+  "libc",
+- "windows-sys 0.60.2",
++ "windows-sys 0.61.2",
+ ]
+ 
+ [[package]]
+@@ -3403,7 +3480,7 @@ dependencies = [
+  "getrandom 0.4.2",
+  "once_cell",
+  "rustix 1.1.4",
+- "windows-sys 0.52.0",
++ "windows-sys 0.61.2",
+ ]
+ 
+ [[package]]
+@@ -4058,6 +4135,16 @@ version = "0.8.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "5c3082ca00d5a5ef149bb8b555a72ae84c9c59f7250f013ac822ac2e49b19c64"
+ 
++[[package]]
++name = "walkdir"
++version = "2.5.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "b42e295b7452c4604982280d8586001fcad9b8b201cac67bca9771e7a7475403"
++dependencies = [
++ "same-file",
++ "winapi-util",
++]
++
+ [[package]]
+ name = "want"
+ version = "0.3.1"
+@@ -4267,6 +4354,16 @@ dependencies = [
+  "winsafe",
+ ]
+ 
++[[package]]
++name = "wide"
++version = "0.7.33"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "0ce5da8ecb62bcd8ec8b7ea19f69a51275e91299be594ea5cc6ef7819e16cd03"
++dependencies = [
++ "bytemuck",
++ "safe_arch",
++]
++
+ [[package]]
+ name = "winapi"
+ version = "0.3.9"
+@@ -4283,6 +4380,15 @@ version = "0.4.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "ac3b87c63620426dd9b991e5ce0329eff545bccbbb34f3be09ff6fb6ab51b7b6"
+ 
++[[package]]
++name = "winapi-util"
++version = "0.1.11"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "c2a7b1c03c876122aa43f3020e6c3c3ee5c05081c9a00739faf7503aeba10d22"
++dependencies = [
++ "windows-sys 0.61.2",
++]
++
+ [[package]]
+ name = "winapi-x86_64-pc-windows-gnu"
+ version = "0.4.0"
+diff --git a/crates/obscura-js/Cargo.toml b/crates/obscura-js/Cargo.toml
+index fd25b17..be6b5c8 100644
+--- a/crates/obscura-js/Cargo.toml
++++ b/crates/obscura-js/Cargo.toml
+@@ -54,3 +54,6 @@ hkdf = "0.12"
+ # CSPRNG for getRandomValues / randomUUID (replaces Math.random).
+ getrandom = "0.2"
+ obscura-render = { workspace = true, optional = true }
++mp4 = "0.14"
++openh264 = { version = "0.8", features = ["source"] }
++image = { version = "0.25", default-features = false, features = ["jpeg"] }
+diff --git a/crates/obscura-js/js/bootstrap.js b/crates/obscura-js/js/bootstrap.js
+index 734bc1e..6e14be8 100644
+--- a/crates/obscura-js/js/bootstrap.js
++++ b/crates/obscura-js/js/bootstrap.js
+@@ -7824,8 +7824,10 @@ globalThis.HTMLImageElement = HTMLImageElement;
+ _markNative(HTMLImageElement);
+ _markNative(HTMLImageElement.prototype.decode);
+ 
+-// Report only capabilities backed by a real decoder. Poster rendering is an
+-// image operation and does not make any audio/video container playable.
++// Real media playback for progressive MP4 files with an H.264 video track.
++// Bytes arrive through the engine's guarded fetch; demux/decode run in the
++// native op_media_* ops. Audio, HLS/DASH and DRM are intentionally
++// unsupported and fail closed into the standard error state.
+ class HTMLMediaElement extends Element {
+   static NETWORK_EMPTY = 0;
+   static NETWORK_IDLE = 1;
+@@ -7836,15 +7838,154 @@ class HTMLMediaElement extends Element {
+   static HAVE_CURRENT_DATA = 2;
+   static HAVE_FUTURE_DATA = 3;
+   static HAVE_ENOUGH_DATA = 4;
+-  canPlayType(_type) { return ''; }
+-  load() {}
++  _initMediaState() {
++    this._mediaRid = 0;
++    this._mediaDuration = NaN;
++    this._mediaWidth = 0;
++    this._mediaHeight = 0;
++    this._readyState = 0;
++    this._networkState = 0;
++    this._paused = true;
++    this._ended = false;
++    this._currentTime = 0;
++    this._pendingSeek = null;
++    this._playTimer = null;
++    this._error = null;
++    this._loadPromise = null;
++    this._lastPosterUrl = "";
++    this._volume = 1;
++    this._muted = false;
++  }
++  _state() {
++    if (this._readyState === undefined) this._initMediaState();
++    return this;
++  }
++  canPlayType(type) {
++    const t = String(type || "").toLowerCase();
++    if (!t) return "";
++    if (t.includes("mp4") || t.includes("avc1") || t.includes("h264") || t.includes("h.264")) return "maybe";
++    return "";
++  }
++  _stopClock() {
++    if (this._playTimer) { clearInterval(this._playTimer); this._playTimer = null; }
++  }
++  _failMedia(e) {
++    var m = (e && e.message) ? String(e.message) : ((e !== undefined && e !== null) ? String(e) : "");
++    this._error = { code: 4, message: "MEDIA_ERR_SRC_NOT_SUPPORTED" + (m ? ": " + m : "") };
++    this._readyState = HTMLMediaElement.HAVE_NOTHING;
++    this._networkState = HTMLMediaElement.NETWORK_NO_SOURCE;
++    this._stopClock();
++    try { this.dispatchEvent(new Event("error")); } catch (_e) {}
++  }
++  load() {
++    this._initMediaState();
++    let url = this.src;
++    if (!url) {
++      // Source selection: media elements commonly carry their URL on <source>
++      // children instead of their own src attribute. Take the first <source>
++      // with a usable src (type/codec probing is not implemented; fail closed
++      // later if the fetch or decode rejects it).
++      const sources = this.querySelectorAll ? this.querySelectorAll("source") : [];
++      for (let i = 0; i < sources.length; i++) {
++        const s = sources[i];
++        const raw = s.getAttribute && s.getAttribute("src");
++        if (!raw) continue;
++        try { url = new URL(raw, this.baseURI || (globalThis.location && globalThis.location.href) || "about:blank").href; }
++        catch (_e) { url = raw; }
++        if (url) break;
++      }
++    }
++    if (!url) { this._networkState = HTMLMediaElement.NETWORK_NO_SOURCE; return; }
++    if (!/^https?:/i.test(url) && !/^data:/i.test(url)) { this._failMedia(); return; }
++    this._networkState = HTMLMediaElement.NETWORK_LOADING;
++    const self = this;
++    this._loadPromise = (async () => {
++      try {
++        const resp = await fetch(url);
++        if (!resp || !resp.ok) throw new Error("media fetch failed");
++        const buf = await resp.arrayBuffer();
++        const rid = __obscuraCore.ops.op_media_open(new Uint8Array(buf));
++        const meta = await __obscuraCore.ops.op_media_meta(rid);
++        self._mediaRid = rid;
++        self._mediaDuration = meta.duration;
++        self._mediaWidth = meta.width | 0;
++        self._mediaHeight = meta.height | 0;
++        self._readyState = HTMLMediaElement.HAVE_METADATA;
++        self._networkState = HTMLMediaElement.NETWORK_IDLE;
++        try { self.dispatchEvent(new Event("loadedmetadata")); } catch (_e) {}
++        if (self._pendingSeek != null) {
++          const t = self._pendingSeek;
++          self._pendingSeek = null;
++          self._renderAt(t);
++        }
++      } catch (_e) {
++        self._failMedia(_e);
++      }
++    })();
++  }
++  async _untilMetadata() {
++    this._state();
++    if (this._error) return false;
++    if (this._readyState >= HTMLMediaElement.HAVE_METADATA) return true;
++    if (!this._loadPromise) this.load();
++    if (this._loadPromise) await this._loadPromise;
++    return !this._error && this._readyState >= HTMLMediaElement.HAVE_METADATA;
++  }
++  _renderAt(t) {
++    if (!this._mediaRid) return false;
++    try {
++      const frame = __obscuraCore.ops.op_media_frame_png(this._mediaRid, t);
++      this._currentTime = frame.timestamp;
++      this._readyState = Math.max(this._readyState, HTMLMediaElement.HAVE_CURRENT_DATA);
++      if (frame.dataUrl && frame.dataUrl !== this._lastPosterUrl) {
++        this._lastPosterUrl = frame.dataUrl;
++        try { this.setAttribute("poster", frame.dataUrl); } catch (_e) {}
++      }
++      try { this.dispatchEvent(new Event("timeupdate")); } catch (_e) {}
++      return true;
++    } catch (_e) {
++      this._failMedia(_e);
++      return false;
++    }
++  }
+   play() {
+-    return Promise.reject(new DOMException(
+-      "The element has no supported sources.",
+-      "NotSupportedError",
+-    ));
++    const self = this._state();
++    return (async () => {
++      if (self._error) throw new DOMException("The element has no supported sources.", "NotSupportedError");
++      if (!(await self._untilMetadata())) throw new DOMException("The element has no supported sources.", "NotSupportedError");
++      self._paused = false;
++      self._ended = false;
++      try { self.dispatchEvent(new Event("play")); } catch (_e) {}
++      if (self._readyState === HTMLMediaElement.HAVE_METADATA) self._renderAt(self._currentTime);
++      let lastTick = Date.now();
++      self._stopClock();
++      self._playTimer = setInterval(() => {
++        if (self._paused) return;
++        const now = Date.now();
++        // Cap catch-up per tick so one decode burst cannot monopolize the
++        // JS thread; playback may run slower than realtime under load, and
++        // currentTime always reports the actually decoded frame time.
++        const dt = Math.min((now - lastTick) / 1000, 0.5);
++        lastTick = now;
++        const target = self._currentTime + dt;
++        if (!isNaN(self._mediaDuration) && target >= self._mediaDuration) {
++          self._renderAt(self._mediaDuration);
++          self._stopClock();
++          self._paused = true;
++          self._ended = true;
++          try { self.dispatchEvent(new Event("ended")); } catch (_e) {}
++          return;
++        }
++        self._renderAt(target);
++      }, 250);
++    })();
++  }
++  pause() {
++    this._state();
++    this._paused = true;
++    this._stopClock();
++    try { this.dispatchEvent(new Event("pause")); } catch (_e) {}
+   }
+-  pause() {}
+   get NETWORK_EMPTY() { return HTMLMediaElement.NETWORK_EMPTY; }
+   get NETWORK_IDLE() { return HTMLMediaElement.NETWORK_IDLE; }
+   get NETWORK_LOADING() { return HTMLMediaElement.NETWORK_LOADING; }
+@@ -7854,27 +7995,36 @@ class HTMLMediaElement extends Element {
+   get HAVE_CURRENT_DATA() { return HTMLMediaElement.HAVE_CURRENT_DATA; }
+   get HAVE_FUTURE_DATA() { return HTMLMediaElement.HAVE_FUTURE_DATA; }
+   get HAVE_ENOUGH_DATA() { return HTMLMediaElement.HAVE_ENOUGH_DATA; }
+-  get paused() { return true; }
+-  get ended() { return false; }
+-  get networkState() { return HTMLMediaElement.NETWORK_EMPTY; }
+-  get readyState() { return HTMLMediaElement.HAVE_NOTHING; }
+-  get error() { return null; }
++  get paused() { return this._state()._paused; }
++  get ended() { return this._state()._ended; }
++  get networkState() { return this._state()._networkState; }
++  get readyState() { return this._state()._readyState; }
++  get error() { return this._state()._error; }
+   get seeking() { return false; }
+-  get currentTime() { return 0; }
+-  set currentTime(v) {}
+-  get duration() { return NaN; }
+-  get volume() { return 1; }
+-  set volume(v) {}
+-  get muted() { return false; }
+-  set muted(v) {}
++  get currentTime() { return this._state()._currentTime; }
++  set currentTime(v) {
++    const self = this._state();
++    const t = Math.max(0, Number(v) || 0);
++    if (self._readyState >= HTMLMediaElement.HAVE_METADATA) {
++      self._renderAt(t);
++      try { self.dispatchEvent(new Event("seeked")); } catch (_e) {}
++    } else {
++      self._pendingSeek = t;
++    }
++  }
++  get duration() { return this._state()._mediaDuration; }
++  get volume() { return this._state()._volume; }
++  set volume(v) { this._state()._volume = Math.min(1, Math.max(0, Number(v) || 0)); }
++  get muted() { return this._state()._muted; }
++  set muted(v) { this._state()._muted = !!v; }
+   get src() {
+     const raw = this.getAttribute("src");
+     if (!raw) return "";
+     try { return new URL(raw, this.baseURI || globalThis.location?.href || "about:blank").href; }
+     catch (_error) { return raw; }
+   }
+-  set src(v) { this.setAttribute('src', v); }
+-  get currentSrc() { return ""; }
++  set src(v) { this.setAttribute('src', v); this._initMediaState(); }
++  get currentSrc() { return this._state()._readyState > 0 ? this.src : ""; }
+   get textTracks() {
+     return TextTrackList.from(
+       Array.from(this.querySelectorAll("track")).map((element) => element.track)
+@@ -7896,8 +8046,8 @@ class HTMLVideoElement extends HTMLMediaElement {
+     catch (_error) { return raw; }
+   }
+   set poster(value) { this.setAttribute("poster", value); }
+-  get videoWidth() { return 0; }
+-  get videoHeight() { return 0; }
++  get videoWidth() { return this._state()._mediaWidth; }
++  get videoHeight() { return this._state()._mediaHeight; }
+ }
+ class HTMLAudioElement extends HTMLMediaElement {}
+ class HTMLTrackElement extends Element {
+diff --git a/crates/obscura-js/src/lib.rs b/crates/obscura-js/src/lib.rs
+index ae47e5c..d96a31b 100644
+--- a/crates/obscura-js/src/lib.rs
++++ b/crates/obscura-js/src/lib.rs
+@@ -3,6 +3,7 @@ pub mod frame;
+ mod import_map;
+ pub mod indexed_db;
+ pub mod markdown;
++pub mod media;
+ pub mod module_loader;
+ pub mod ops;
+ pub mod runtime;
+diff --git a/crates/obscura-js/src/media.rs b/crates/obscura-js/src/media.rs
+new file mode 100644
+index 0000000..9bf2fd7
+--- /dev/null
++++ b/crates/obscura-js/src/media.rs
+@@ -0,0 +1,401 @@
++//! Minimal real media backing for HTMLMediaElement: progressive MP4 files
++//! with an H.264 video track. Video frames only (no audio, no HLS/DASH, no
++//! DRM). Bytes always arrive through the engine's existing guarded fetch
++//! path; these ops never open sockets, follow redirects, or touch the
++//! filesystem themselves.
++
++use std::borrow::Cow;
++use std::cell::RefCell;
++use std::io::Cursor;
++use std::rc::Rc;
++
++use base64::Engine as _;
++use deno_core::{op2, JsBuffer, OpState, Resource};
++use deno_error::JsErrorBox;
++use mp4::{MediaType, Mp4Reader, Mp4Sample, Mp4Track, TrackType};
++
++/// Mirrors the JS fetch body cap (OBSCURA_FETCH_MAX_BODY_BYTES default);
++/// media bytes come from that same path, so this is a backstop only.
++const MAX_MEDIA_BYTES: usize = 100 * 1024 * 1024;
++/// Refuse absurd decoder workloads; reels/short clips are far below this.
++const MAX_PIXELS: u64 = 4096 * 4096;
++/// One frame request never decodes more than this many samples.
++const MAX_DECODE_PER_CALL: u32 = 900;
++
++struct MediaState {
++    reader: RefCell<Mp4Reader<Cursor<Vec<u8>>>>,
++    track_id: u32,
++    nalu_len_size: usize,
++    sps: Vec<Vec<u8>>,
++    pps: Vec<Vec<u8>>,
++    timescale: u32,
++    /// Per-sample presentation timestamps (timescale units) in DECODE order
++    /// (0-based vec, sample numbers are 1-based). stts + ctts combined.
++    sample_pts: Vec<u64>,
++    /// The same timestamps sorted ascending: presentation order.
++    pts_sorted: Vec<u64>,
++    /// (sample number, presentation index) for each sync sample. The
++    /// presentation index is the frame's 1-based rank in display order.
++    sync_pi: Vec<(u32, u32)>,
++    sample_count: u32,
++    width: u16,
++    height: u16,
++    duration_ms: u64,
++    decoder: RefCell<Option<openh264::decoder::Decoder>>,
++    /// Next sample number (1-based) the decoder has not been fed yet.
++    next_sample: RefCell<u32>,
++    /// How many pictures the decoder has emitted since (re)start. The
++    /// decoder emits in presentation order, so this is also the presentation
++    /// index of the most recently emitted frame.
++    outputs_emitted: RefCell<u32>,
++    /// Presentation index whose decoded frame is currently cached as RGB.
++    cached_output: RefCell<u32>,
++    cached_rgb: RefCell<Option<(u32, u32, Vec<u8>)>>,
++}
++
++impl Resource for MediaState {
++    fn name(&self) -> Cow<str> {
++        "obscuraMedia".into()
++    }
++}
++
++fn err(msg: impl Into<String>) -> JsErrorBox {
++    JsErrorBox::generic(msg.into())
++}
++
++fn new_decoder() -> Result<openh264::decoder::Decoder, JsErrorBox> {
++    // NoFlush: the default (flush after every decode) drains the reorder
++    // buffer mid-stream and breaks B-frame streams with decoder errors.
++    let api = openh264::OpenH264API::from_source();
++    openh264::decoder::Decoder::with_api_config(
++        api,
++        openh264::decoder::DecoderConfig::new()
++            .flush_after_decode(openh264::decoder::Flush::NoFlush),
++    )
++    .map_err(|e| err(format!("media: decoder init failed: {e}")))
++}
++
++/// Presentation timestamps per sample in decode order: stts decode times
++/// plus ctts composition offsets (B-frame reordering).
++fn build_sample_pts(track: &Mp4Track, sample_count: u32) -> Vec<u64> {
++    let mut dts = Vec::with_capacity(sample_count as usize);
++    let mut t: u64 = 0;
++    for entry in &track.trak.mdia.minf.stbl.stts.entries {
++        for _ in 0..entry.sample_count {
++            dts.push(t);
++            t = t.saturating_add(entry.sample_delta as u64);
++        }
++    }
++    dts.resize(sample_count as usize, t);
++    let mut pts = dts;
++    if let Some(ctts) = &track.trak.mdia.minf.stbl.ctts {
++        let mut idx = 0usize;
++        for entry in &ctts.entries {
++            for _ in 0..entry.sample_count {
++                if idx < pts.len() {
++                    pts[idx] = (pts[idx] as i64 + entry.sample_offset as i64).max(0) as u64;
++                    idx += 1;
++                }
++            }
++        }
++    }
++    pts
++}
++
++fn build_sync_samples(track: &Mp4Track, sample_count: u32) -> Vec<u32> {
++    match &track.trak.mdia.minf.stbl.stss {
++        Some(stss) => stss
++            .entries
++            .iter()
++            .copied()
++            .filter(|n| *n >= 1 && *n <= sample_count)
++            .collect(),
++        // No sync-sample table means every sample is a keyframe.
++        None => (1..=sample_count).collect(),
++    }
++}
++
++/// 1-based presentation index of a sample's timestamp.
++fn presentation_index(pts_sorted: &[u64], pts: u64) -> u32 {
++    (pts_sorted.partition_point(|t| *t < pts) + 1) as u32
++}
++
++#[op2]
++pub fn op_media_open(state: Rc<RefCell<OpState>>, #[buffer] bytes: JsBuffer) -> Result<u32, JsErrorBox> {
++    let bytes = bytes.to_vec();
++    if bytes.is_empty() {
++        return Err(err("media: empty input"));
++    }
++    if bytes.len() > MAX_MEDIA_BYTES {
++        return Err(err(format!(
++            "media: {} bytes exceeds the {}-byte cap",
++            bytes.len(),
++            MAX_MEDIA_BYTES
++        )));
++    }
++    let len = bytes.len() as u64;
++    let reader = Mp4Reader::read_header(Cursor::new(bytes), len)
++        .map_err(|e| err(format!("media: not a readable MP4: {e}")))?;
++
++    let (track_id, nalu_len_size, sps, pps, timescale, sample_pts, pts_sorted, sync_pi, sample_count, width, height, duration_ms) = {
++        let track = reader
++            .tracks()
++            .values()
++            .find(|t| {
++                matches!(t.track_type(), Ok(TrackType::Video)) && matches!(t.media_type(), Ok(MediaType::H264))
++            })
++            .ok_or_else(|| err("media: no H.264 video track (unsupported container/codec)"))?;
++        let avc1 = track
++            .trak
++            .mdia
++            .minf
++            .stbl
++            .stsd
++            .avc1
++            .as_ref()
++            .ok_or_else(|| err("media: missing avc1 configuration"))?;
++        let width = track.width();
++        let height = track.height();
++        if width == 0 || height == 0 || (width as u64) * (height as u64) > MAX_PIXELS {
++            return Err(err(format!(
++                "media: unsupported dimensions {width}x{height}"
++            )));
++        }
++        let sample_count = track.sample_count();
++        if sample_count == 0 {
++            return Err(err("media: video track has no samples"));
++        }
++        let sample_pts = build_sample_pts(track, sample_count);
++        let mut pts_sorted = sample_pts.clone();
++        pts_sorted.sort_unstable();
++        let sync_pi = build_sync_samples(track, sample_count)
++            .into_iter()
++            .map(|s| {
++                let pts = sample_pts.get((s - 1) as usize).copied().unwrap_or(0);
++                (s, presentation_index(&pts_sorted, pts))
++            })
++            .collect::<Vec<_>>();
++        (
++            track.track_id(),
++            ((avc1.avcc.length_size_minus_one & 0x3) + 1) as usize,
++            avc1.avcc.sequence_parameter_sets.iter().map(|n| n.bytes.clone()).collect::<Vec<_>>(),
++            avc1.avcc.picture_parameter_sets.iter().map(|n| n.bytes.clone()).collect::<Vec<_>>(),
++            track.timescale(),
++            sample_pts,
++            pts_sorted,
++            sync_pi,
++            sample_count,
++            width,
++            height,
++            track.duration().as_millis() as u64,
++        )
++    };
++
++    let rid = state.borrow_mut().resource_table.add(MediaState {
++        reader: RefCell::new(reader),
++        track_id,
++        nalu_len_size,
++        sps,
++        pps,
++        timescale,
++        sample_pts,
++        pts_sorted,
++        sync_pi,
++        sample_count,
++        width,
++        height,
++        duration_ms,
++        decoder: RefCell::new(None),
++        next_sample: RefCell::new(1),
++        outputs_emitted: RefCell::new(0),
++        cached_output: RefCell::new(0),
++        cached_rgb: RefCell::new(None),
++    });
++    Ok(rid)
++}
++
++#[op2]
++#[serde]
++pub fn op_media_meta(
++    state: Rc<RefCell<OpState>>,
++    rid: u32,
++) -> Result<serde_json::Value, JsErrorBox> {
++    let media = state
++        .borrow()
++        .resource_table
++        .get::<MediaState>(rid)
++        .map_err(|e| err(e.to_string()))?;
++    Ok(serde_json::json!({
++        "duration": media.duration_ms as f64 / 1000.0,
++        "width": media.width,
++        "height": media.height,
++        "sampleCount": media.sample_count,
++    }))
++}
++
++/// Convert one AVCC sample to Annex B, injecting SPS/PPS on sync samples.
++fn annexb_sample(media: &MediaState, sample: &Mp4Sample, out: &mut Vec<u8>) {
++    if sample.is_sync {
++        for sps in &media.sps {
++            out.extend_from_slice(&[0, 0, 0, 1]);
++            out.extend_from_slice(sps);
++        }
++        for pps in &media.pps {
++            out.extend_from_slice(&[0, 0, 0, 1]);
++            out.extend_from_slice(pps);
++        }
++    }
++    let n = media.nalu_len_size;
++    let b = &sample.bytes[..];
++    let mut i = 0usize;
++    while i + n <= b.len() {
++        let mut len = 0usize;
++        for k in 0..n {
++            len = (len << 8) | b[i + k] as usize;
++        }
++        i += n;
++        if len == 0 || i + len > b.len() {
++            break;
++        }
++        out.extend_from_slice(&[0, 0, 0, 1]);
++        out.extend_from_slice(&b[i..i + len]);
++        i += len;
++    }
++}
++
++fn yuv_to_rgb(yuv: &openh264::decoder::DecodedYUV) -> (u32, u32, Vec<u8>) {
++    let (w2, h2) = yuv.dimensions_uv();
++    let (w, h) = (w2 * 2, h2 * 2);
++    let mut rgb = vec![0u8; w * h * 3];
++    yuv.write_rgb8(&mut rgb);
++    (w as u32, h as u32, rgb)
++}
++
++#[op2]
++#[serde]
++pub fn op_media_frame_png(
++    state: Rc<RefCell<OpState>>,
++    rid: u32,
++    time_s: f64,
++) -> Result<serde_json::Value, JsErrorBox> {
++    let media_rc = state
++        .borrow()
++        .resource_table
++        .get::<MediaState>(rid)
++        .map_err(|e| err(e.to_string()))?;
++    let media = media_rc.as_ref();
++
++    let time_s = if time_s.is_finite() && time_s >= 0.0 { time_s } else { 0.0 };
++    let target_ts = (time_s * media.timescale as f64) as u64;
++    // Presentation index (1-based) of the last frame at or before the target.
++    let mut k = media.pts_sorted.partition_point(|t| *t <= target_ts) as u32;
++    if k == 0 {
++        k = 1;
++    }
++
++    if k != *media.cached_output.borrow() || media.cached_rgb.borrow().is_none() {
++        // Backward move or first use: restart from the latest keyframe whose
++        // presentation index is at or before the target.
++        if media.decoder.borrow().is_none() || k < *media.outputs_emitted.borrow() {
++            *media.decoder.borrow_mut() = Some(new_decoder()?);
++            let (start_sample, start_pi) = media
++                .sync_pi
++                .iter()
++                .copied()
++                .filter(|&(_, pi)| pi <= k)
++                .max_by_key(|&(s, _)| s)
++                .unwrap_or((1, 1));
++            *media.next_sample.borrow_mut() = start_sample;
++            *media.outputs_emitted.borrow_mut() = start_pi.saturating_sub(1);
++        }
++
++        let mut frame: Option<(u32, u32, Vec<u8>)> = None;
++        let mut fed = 0u32;
++        let mut packet = Vec::with_capacity(256 * 1024);
++        while *media.outputs_emitted.borrow() < k && fed < MAX_DECODE_PER_CALL {
++            let sample_number = *media.next_sample.borrow();
++            if sample_number > media.sample_count {
++                // End of stream: drain pictures still held by the reorder buffer.
++                let mut dec_ref = media.decoder.borrow_mut();
++                if let Some(dec) = dec_ref.as_mut() {
++                    let frames = dec
++                        .flush_remaining()
++                        .map_err(|e| err(format!("media: decoder flush failed: {e}")))?;
++                    for yuv in &frames {
++                        frame = Some(yuv_to_rgb(yuv));
++                        *media.outputs_emitted.borrow_mut() += 1;
++                        if *media.outputs_emitted.borrow() >= k {
++                            break;
++                        }
++                    }
++                }
++                break;
++            }
++            let sample = media
++                .reader
++                .borrow_mut()
++                .read_sample(media.track_id, sample_number)
++                .map_err(|e| err(format!("media: sample read failed: {e}")))?
++                .ok_or_else(|| err("media: unexpected end of samples"))?;
++            packet.clear();
++            annexb_sample(media, &sample, &mut packet);
++            let mut dec_ref = media.decoder.borrow_mut();
++            if let Some(dec) = dec_ref.as_mut() {
++                if let Some(yuv) = dec.decode(&packet).map_err(|e| {
++                    err(format!(
++                        "media: H.264 decode failed at sample {sample_number} (target frame {k}, fed {fed}, pkt {} bytes): {e}",
++                        packet.len()
++                    ))
++                })? {
++                    frame = Some(yuv_to_rgb(&yuv));
++                    *media.outputs_emitted.borrow_mut() += 1;
++                }
++            }
++            drop(dec_ref);
++            *media.next_sample.borrow_mut() += 1;
++            fed += 1;
++        }
++        let rgb = match frame {
++            Some(f) => f,
++            None => media
++                .cached_rgb
++                .borrow_mut()
++                .take()
++                .ok_or_else(|| err("media: no frame decoded yet"))?,
++        };
++        *media.cached_output.borrow_mut() = *media.outputs_emitted.borrow();
++        *media.cached_rgb.borrow_mut() = Some(rgb);
++    }
++
++    let cached = media.cached_rgb.borrow();
++    let (w, h, rgb) = cached.as_ref().unwrap();
++    let mut png = Vec::new();
++    image::DynamicImage::ImageRgb8(
++        image::RgbImage::from_raw(*w, *h, rgb.clone())
++            .ok_or_else(|| err("media: frame buffer size mismatch"))?,
++    )
++    .write_to(&mut Cursor::new(&mut png), image::ImageFormat::Jpeg)
++    .map_err(|e| err(format!("media: JPEG encode failed: {e}")))?;
++
++    let cached_output = *media.cached_output.borrow();
++    let actual = *media
++        .pts_sorted
++        .get((cached_output - 1) as usize)
++        .unwrap_or(&0) as f64
++        / media.timescale as f64;
++
++    Ok(serde_json::json!({
++        "dataUrl": format!(
++            "data:image/jpeg;base64,{}",
++            base64::engine::general_purpose::STANDARD.encode(png)
++        ),
++        "timestamp": actual,
++        "width": w,
++        "height": h,
++    }))
++}
++
++#[op2(fast)]
++pub fn op_media_close(state: Rc<RefCell<OpState>>, rid: u32) -> bool {
++    state.borrow_mut().resource_table.close(rid).is_ok()
++}
+diff --git a/crates/obscura-js/src/ops.rs b/crates/obscura-js/src/ops.rs
+index a4dbadd..212ad07 100644
+--- a/crates/obscura-js/src/ops.rs
++++ b/crates/obscura-js/src/ops.rs
+@@ -27,6 +27,7 @@ use tokio::sync::Mutex;
+ use serde::Deserialize;
+ 
+ use crate::import_map::ImportMap;
++use crate::media::{op_media_close, op_media_frame_png, op_media_meta, op_media_open};
+ use crate::write_stream::DocumentWriteStream;
+ 
+ pub type InterceptCallback = Arc<
+@@ -9056,6 +9057,10 @@ pub fn build_extension() -> Extension {
+         op_console_msg(),
+         op_report_browser_exception(),
+         op_fetch_url(),
++        op_media_open(),
++        op_media_meta(),
++        op_media_frame_png(),
++        op_media_close(),
+         op_fetch_cancel_handle(),
+         op_abort_signal_state(),
+         op_fetch_body(),
+diff --git a/crates/obscura-net/src/client.rs b/crates/obscura-net/src/client.rs
+index cb154f7..174c3c2 100644
+--- a/crates/obscura-net/src/client.rs
++++ b/crates/obscura-net/src/client.rs
+@@ -1191,7 +1191,7 @@ impl ObscuraHttpClient {
+     async fn get_client(&self) -> &Client {
+         self.client.get_or_init(|| async {
+             let mut builder = Client::builder()
+-                .redirect(Policy::none())
++                .redirect(reqwest::redirect::Policy::none())
+                 .timeout(self.timeout)
+                 .danger_accept_invalid_certs(false)
+                 // Read a folded header line (obs-fold) as browsers do instead of
+@@ -2364,6 +2364,70 @@ mod ssrf_tests {
+         }
+     }
+ 
++    /// Deterministic public-shaped -> private redirect test. The initial URL
++    /// uses a public-looking hostname that a mock resolver maps to a local
++    /// server (same injection pattern as typed_dns_policy_refusals above).
++    /// That server answers 302 to a loopback literal. The redirect loop must
++    /// refuse the hop via validate_url BEFORE dialing: the target listener
++    /// must observe zero connections.
++    #[tokio::test]
++    async fn redirect_from_allowed_host_to_loopback_is_blocked_before_dial() {
++        use std::io::{Read, Write};
++        use std::net::TcpListener;
++        use std::sync::atomic::{AtomicUsize, Ordering};
++
++        let target_hits = std::sync::Arc::new(AtomicUsize::new(0));
++        let target_listener = TcpListener::bind("127.0.0.1:0").unwrap();
++        let target_port = target_listener.local_addr().unwrap().port();
++        let hits = target_hits.clone();
++        std::thread::spawn(move || {
++            for stream in target_listener.incoming() {
++                hits.fetch_add(1, Ordering::SeqCst);
++                let mut stream = match stream { Ok(s) => s, Err(_) => break };
++                let mut buf = [0u8; 4096];
++                let _ = stream.read(&mut buf);
++                let _ = stream.write_all(b"HTTP/1.1 200 OK\r\nContent-Length: 0\r\nConnection: close\r\n\r\n");
++            }
++        });
++
++        let redirect_listener = TcpListener::bind("127.0.0.1:0").unwrap();
++        let redirect_port = redirect_listener.local_addr().unwrap().port();
++        std::thread::spawn(move || {
++            for stream in redirect_listener.incoming() {
++                let mut stream = match stream { Ok(s) => s, Err(_) => break };
++                let mut buf = [0u8; 4096];
++                let _ = stream.read(&mut buf);
++                let head = format!(
++                    "HTTP/1.1 302 Found\r\nLocation: http://127.0.0.1:{target_port}/target\r\nContent-Length: 0\r\nConnection: close\r\n\r\n"
++                );
++                let _ = stream.write_all(head.as_bytes());
++            }
++        });
++
++        // Public-shaped hostname -> loopback. Hop 0 must pass validate_url
++        // (hostname is not a denied literal) and dial our local 302 server.
++        struct Resolver;
++        impl Resolve for Resolver {
++            fn resolve(&self, _: Name) -> reqwest::dns::Resolving {
++                Box::pin(async {
++                    let addr = std::net::SocketAddr::from((std::net::Ipv4Addr::LOCALHOST, 80));
++                    let iter: Box<dyn Iterator<Item = std::net::SocketAddr> + Send> =
++                        Box::new(vec![addr].into_iter());
++                    Ok(iter)
++                })
++            }
++        }
++        let client = ObscuraHttpClient::new();
++        client.client.set(reqwest::Client::builder().no_proxy()
++            .redirect(reqwest::redirect::Policy::none())
++            .dns_resolver(Arc::new(Resolver)).build().unwrap()).unwrap();
++        let url = Url::parse(&format!("http://allowed.test:{redirect_port}/start")).unwrap();
++        let error = client.fetch(&url).await.unwrap_err();
++        assert!(matches!(error, ObscuraNetError::Blocked(_)), "{error}");
++        assert_eq!(target_hits.load(Ordering::SeqCst), 0,
++            "redirect target must never be dialed");
++    }
++
+     #[test]
+     fn validate_url_blocks_unspecified_and_allows_public() {
+         // 0.0.0.0 previously slipped through validate_url's literal-host check.
