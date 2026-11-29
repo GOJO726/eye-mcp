@@ -1,0 +1,14 @@
+Third-party software used by or fetched at build time. Not part of this repository's MIT grant.
+
+- Obscura (https://github.com/h4ckf0r0day/obscura), Apache License 2.0. The Dockerfile builds it
+  from upstream commit 5d0995ae8118f00db92d711188a15788d3ad0924 with patches/obscura-media-patch.diff,
+  which modifies the upstream source. Keep upstream's license and copyright notices with any
+  distribution of the built binary.
+- bgutil-ytdlp-pot-provider (https://github.com/Brainicism/bgutil-ytdlp-pot-provider), GNU GPL v3.0.
+  Downloaded and built in the Dockerfile for an optional yt-dlp plugin. If you publish a container
+  image that includes it, GPL-3.0 conditions (including offering its source) apply to that component.
+- yt-dlp (https://github.com/yt-dlp/yt-dlp), Unlicense for the source; its release binaries may bundle
+  GPL-3.0+ code. Downloaded at image build time.
+- npm dependencies listed in package-lock.json (mostly MIT; also ISC, BSD, Apache-2.0, including
+  Playwright, Apache-2.0). Playwright downloads Chromium at build time under its own licenses.
+- ffmpeg is installed from Debian packages at image build time under its own license.
