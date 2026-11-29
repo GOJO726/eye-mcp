@@ -319,4 +319,4 @@ export function mountOAuth(app, { env, baseUrl, redirectAllow = DEFAULT_REDIRECT
     res.status(401).json({ error: "unauthorized" });
   };
   return { authMiddleware, auth, users };
-        }
+}
