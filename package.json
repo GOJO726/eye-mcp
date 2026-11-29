@@ -1,0 +1,22 @@
+{
+  "name": "video-frames-mcp",
+  "version": "1.0.0",
+  "description": "Self-hostable MCP server that returns real screenshots of web pages and video frames",
+  "main": "index.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test-mcp-client.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "express": "^5.3.0",
+    "playwright": "^1"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  }
+}
